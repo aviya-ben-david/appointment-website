@@ -1,20 +1,13 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg: #fbf1f2;
+  --surface: #ffffff;
+  --text: #3a1c2a;
+  --primary: #94355a;
+  --primary-dark: #732646;
+  font-family: Assistant, system-ui, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  margin: 0;
-  width: 100%;
-  min-width: 320px;
-  min-height: 100%;
-}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
