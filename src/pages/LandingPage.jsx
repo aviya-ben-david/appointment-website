@@ -1,5 +1,5 @@
 import './LandingPage.css'
-import Carousel from '../components/Carousel.jsx'
+import Photos from '../components/Photos.jsx'
 
 function LandingPage() {
     return (
@@ -11,7 +11,7 @@ function LandingPage() {
                 <button type="button" className="btn">מחירון</button>
             </div>
             <h2>מהעבודות שלי</h2>
-            <Carousel />
+            <Photos />
         </main>
     )
 }

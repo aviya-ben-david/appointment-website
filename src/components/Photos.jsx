@@ -1,7 +1,7 @@
-import './Carousel.css'
-import page1 from '../assets/CarouselImages/page1.jpg'
-import page2 from '../assets/CarouselImages/page2.jpg'
-import page3 from '../assets/CarouselImages/page3.jpg'
+import './Photos.css'
+import page1 from '../assets/PhotosImages/page1.jpg'
+import page2 from '../assets/PhotosImages/page2.jpg'
+import page3 from '../assets/PhotosImages/page3.jpg'
 
 const images = [
     { src: page1, alt: 'לק אדום בצורת שקד עם עיטור עלים' },
@@ -9,9 +9,9 @@ const images = [
     { src: page3, alt: 'לק ירוק כהה בצורה מרובעת' },
 ]
 
-function Carousel() {
+function Photos() {
     return (
-        <div className="carousel">
+        <div className="photos">
             {images.map((image) => (
                 <img key={image.src} src={image.src} alt={image.alt} />
             ))}
@@ -19,4 +19,4 @@ function Carousel() {
     )
 }
 
-export default Carousel
+export default Photos
