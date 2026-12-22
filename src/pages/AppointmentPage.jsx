@@ -1,7 +1,9 @@
+import {Link} from "react-router-dom";
+
 function AppointmentPage(){
     return(
         <main className='landing-page'>
-            <h1>כותרת זמנית</h1>
+            <Link to="/" className="btn">בחזרה לדף הבית</Link>
         </main>
     )
 }
