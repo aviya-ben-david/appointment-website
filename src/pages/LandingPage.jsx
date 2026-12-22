@@ -1,16 +1,18 @@
 import './LandingPage.css'
 import Photos from '../components/Photos.jsx'
+import { Link } from 'react-router-dom'
+
 
 function LandingPage() {
     return (
         <main className="landing-page">
             <h1>קביעת תור לציפורניים</h1>
             <div className="landing-buttons">
-                <button type="button" className="btn btn-primary">קביעת תור</button>
+                <Link  to="/appointment" className="btn btn-primary">קביעת תור</Link>
                 <button type="button" className="btn">התורים שלי</button>
-                <button type="button" className="btn">מחירון</button>
+                <Link to="/prices" className="btn">מחירון</Link>
             </div>
-            <h2>מהעבודות שלי</h2>
+            <h2>עבודות שלי</h2>
             <Photos />
         </main>
     )

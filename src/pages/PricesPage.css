@@ -1,0 +1,27 @@
+.price-list {
+    list-style: none;          /* בלי נקודות */
+    padding: 0;                /* בלי ההזחה של הדפדפן */
+    margin: 0 0 24px;          /* רווח לפני כפתור החזרה */
+}
+
+.price-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 16px;
+    margin-bottom: 10px;
+    background: var(--surface);
+    border-radius: 14px;
+    font-size: 1.15rem;
+    text-align: start;
+}
+
+.price-list strong {
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+@media (min-width: 900px) {    /* רק במסך רחב */
+    .price-list li { font-size: 1.4rem; padding: 22px 24px; }
+}
