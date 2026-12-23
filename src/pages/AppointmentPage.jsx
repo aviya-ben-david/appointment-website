@@ -25,6 +25,11 @@ function AppointmentPage(){
                     </li>
                 )}
             </ul>
+            {selectedId && <Link
+                to={`/appointment/date?service=${selectedId}`}
+                className="btn">
+                המשך
+            </Link>}
             <Link to="/" className="btn">בחזרה לדף הבית</Link>
         </main>
     )
