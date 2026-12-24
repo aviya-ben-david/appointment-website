@@ -1,0 +1,11 @@
+.summary {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+    font-size: 1.3rem;
+}
+
+.summary h2 {
+    margin-top: 0;
+}

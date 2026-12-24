@@ -26,9 +26,9 @@
     border-radius: 14px;
     cursor: pointer;
     display: flex;
-    align-items: center;       /* מרכוז הטקסט לגובה */
-    justify-content: center;   /* מרכוז לרוחב */
-    text-decoration: none;     /* ביטול הקו התחתון */
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
 }
 .btn:hover { background: #f7e1e7; }
 .btn-primary { min-height: 64px; font-size: 1.35rem; color: #fff; background: var(--primary); }

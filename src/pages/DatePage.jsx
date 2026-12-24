@@ -45,8 +45,7 @@ function DatePage(){
                 </div>
             )}
         {time && (
-        <Link to={`/appointment/details?service=${service?.id}&date=${date} 
-        &time=${time}`}
+        <Link to={`/appointment/details?service=${service?.id}&date=${date}&time=${time}`}
         className="btn btn-primary next-button">
         המשך</Link>
         )}
