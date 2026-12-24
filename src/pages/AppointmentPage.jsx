@@ -19,7 +19,9 @@ function AppointmentPage(){
                             aria-pressed={selectedId === service.id}
                             onClick={()=>setSelectedId(service.id)}
                         >
-                            <span>{service.name}</span>
+                            <span>{service.name}
+                                <small> · {service.duration} דק׳</small>
+                            </span>
                             <strong>{service.price} ₪</strong>
                         </button>
                     </li>
@@ -27,7 +29,7 @@ function AppointmentPage(){
             </ul>
             {selectedId && <Link
                 to={`/appointment/date?service=${selectedId}`}
-                className="btn">
+                className="btn btn-primary next-button">
                 המשך
             </Link>}
             <Link to="/" className="btn">בחזרה לדף הבית</Link>

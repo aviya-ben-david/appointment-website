@@ -20,3 +20,6 @@
     border-color: var(--primary);
     background: #f7e1e7;
 }
+.next-button {
+    margin-bottom: 16px;
+}
