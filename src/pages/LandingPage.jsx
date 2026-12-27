@@ -9,7 +9,7 @@ function LandingPage() {
             <h1>קביעת תור לציפורניים</h1>
             <div className="landing-buttons">
                 <Link  to="/appointment" className="btn btn-primary">קביעת תור</Link>
-                <button type="button" className="btn">התורים שלי</button>
+                <Link to ="/my-appointments" className="btn">התורים שלי</Link>
                 <Link to="/prices" className="btn">מחירון</Link>
             </div>
             <h2>עבודות שלי</h2>

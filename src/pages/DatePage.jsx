@@ -1,11 +1,12 @@
 import {useState} from "react";
 import {useSearchParams,Link} from "react-router-dom";
-import {services} from "../data/Services.js";
+import { useServices } from '../hooks/useServices.js'
 import "./DatePage.css"
 
 const hours = ['09:00', '11:00', '13:00', '15:00']
 
 function DatePage(){
+    const services = useServices()
     const [searchParams] = useSearchParams()
     const service = services.find((s)=> s.id === searchParams.get('service'))
     const[date,setDate] = useState('')

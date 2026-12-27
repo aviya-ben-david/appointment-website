@@ -1,9 +1,10 @@
 import {useSearchParams,Link} from "react-router-dom";
-import {services} from "../data/Services.js";
+import { useServices } from '../hooks/useServices.js'
 import "./DetailsPage.css"
 
 
 function DetailsPage(){
+    const services = useServices()
     const [searchParams] = useSearchParams()
     const serviceId = searchParams.get("service")
     const service = services.find((s)=> s.id === serviceId)

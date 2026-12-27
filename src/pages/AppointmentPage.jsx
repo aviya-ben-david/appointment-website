@@ -1,11 +1,12 @@
 import {Link} from "react-router-dom";
 import {useState} from "react";
-import {services} from "../data/Services.js";
+import { useServices } from '../hooks/useServices.js'
 import "./AppointmentPage.css"
 
 
 function AppointmentPage(){
     const [selectedId, setSelectedId] = useState(null)
+    const services = useServices()
 
     return(
         <main className='landing-page'>

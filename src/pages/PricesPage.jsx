@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import {services} from "../data/Services.js";
+import { useServices } from '../hooks/useServices.js'
 import './PricesPage.css'
 
 function PricesPage() {
+    const services = useServices()
     return (
         <main className="landing-page">
             <h1>מחירון</h1>
