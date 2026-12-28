@@ -9,3 +9,20 @@
 .summary h2 {
     margin-top: 0;
 }
+
+#name, #phone {
+    font: inherit;
+    padding: 14px;
+    margin: 6px 0 16px;
+    border-radius: 12px;
+    border: 2px solid var(--primary);
+}
+
+[role="alert"] {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+#phone ~ .btn-primary {
+    margin-bottom: 16px;
+}

@@ -1,21 +1,53 @@
 import {useSearchParams,Link} from "react-router-dom";
 import { useServices } from '../hooks/useServices.js'
+import { useState } from 'react'
 import "./DetailsPage.css"
 
 
 function DetailsPage(){
     const services = useServices()
+    const [name,setName] = useState('')
+    const [phone,setPhone] = useState('')
+    const [error,setError] = useState('')
+    const [sent, setSent] = useState(false)
     const [searchParams] = useSearchParams()
     const serviceId = searchParams.get("service")
     const service = services.find((s)=> s.id === serviceId)
     const date = searchParams.get("date")
     const time = searchParams.get("time")
 
+
     const hebDate = new Date(`${date}T00:00`).toLocaleDateString('he-IL', {
         weekday: 'long',
         day: 'numeric',
         month: 'numeric',
     })
+
+    function confirmAppointment(){
+        const nameRule = /^[א-תa-zA-Z '-]+$/
+        const phoneRule = /^05\d{8}$/
+
+        if(!nameRule.test(name) || name.trim().length < 2){
+            setError('יש להזין שם באותיות בלבד ולהכיל לפחות 2 תווים')
+        }
+        else if(!phoneRule.test(phone)){
+            setError('יש להזין מספר נייד בן 10 ספרות')
+        }
+        else{
+            setError('')
+            setSent(true)
+        }
+    }
+
+    if (sent) {
+        return (
+            <main className="landing-page">
+                <h1>הבקשה התקבלה</h1>
+                <h2>התור ממתין לאישור</h2>
+                <Link to="/" className="btn">חזרה לדף הבית</Link>
+            </main>
+        )
+    }
 
     return(
         <main className="landing-page">
@@ -27,6 +59,23 @@ function DetailsPage(){
                 <p> מחיר: {service?.price}</p>
             </div>
 
+            <label htmlFor="name">שם</label>
+                <input id="name"
+                    value={name}
+                    onChange={(e)=>setName(e.target.value)}
+                />
+
+            <label htmlFor="phone">טלפון</label>
+            <input
+                id="phone"
+                type ="tel"
+                value={phone}
+                onChange={(e)=>setPhone(e.target.value)}
+            />
+            {error && <p role="alert">{error}</p>}
+            <button type="button" className="btn btn-primary" onClick={confirmAppointment}>
+                אישור התור
+            </button>
             <Link to="/" className="btn">חזרה לדף הבית</Link>
         </main>
     )
