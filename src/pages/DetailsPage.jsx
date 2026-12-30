@@ -23,21 +23,37 @@ function DetailsPage(){
         month: 'numeric',
     })
 
-    function confirmAppointment(){
+    async function confirmAppointment(){
         const nameRule = /^[א-תa-zA-Z '-]+$/
         const phoneRule = /^05\d{8}$/
 
         if(!nameRule.test(name) || name.trim().length < 2){
             setError('יש להזין שם באותיות בלבד ולהכיל לפחות 2 תווים')
+            return
         }
-        else if(!phoneRule.test(phone)){
+        if(!phoneRule.test(phone)){
             setError('יש להזין מספר נייד בן 10 ספרות')
+            return
         }
-        else{
-            setError('')
-            setSent(true)
+        setError('')
+
+        try {
+            const response = await fetch('http://localhost:3001/api/appointments', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({serviceId, date, time, name, phone}),
+            })
+            if (response.ok) {
+                setSent(true)
+            } else {
+                setError('השרת לא הצליח לשמור את התור')
+            }
+        } catch {
+            setError("אין חיבור לשרת, נסי שוב")
         }
     }
+
+
 
     if (sent) {
         return (

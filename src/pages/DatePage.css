@@ -23,9 +23,17 @@
 }
 
 .back-link {
-    align-self: center;           /* רק ברוחב הטקסט, באמצע */
-    padding: 12px;                /* שטח לחיצה נוח */
+    align-self: center;
+    padding: 12px;
     color: var(--primary);
     font-size: 1.1rem;
     text-decoration: underline;
+}
+
+.hour:disabled {
+    background: #e6e0e2;
+    border-color: #e6e0e2;
+    color: #6f6568;
+    text-decoration: line-through;
+    cursor: not-allowed;
 }

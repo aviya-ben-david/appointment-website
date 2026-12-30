@@ -1,4 +1,4 @@
-import {useState} from "react";
+import { useState, useEffect } from 'react'
 import {useSearchParams,Link} from "react-router-dom";
 import { useServices } from '../hooks/useServices.js'
 import "./DatePage.css"
@@ -12,6 +12,14 @@ function DatePage(){
     const[date,setDate] = useState('')
     const[time,setTime] = useState(null)
     const today = new Date().toLocaleDateString('en-CA')
+    const [taken, setTaken] = useState([])
+
+    useEffect(() => {
+        if (!date) return
+        fetch(`http://localhost:3001/api/taken-times?date=${date}`)
+            .then((response) => response.json())
+            .then((data) => setTaken(data))
+    }, [date])
 
     return(
         <main className="landing-page">
@@ -36,6 +44,7 @@ function DatePage(){
                             key={hour}
                             type="button"
                             className="btn hour"
+                            disabled={taken.includes(hour)}
                             aria-pressed={time === hour}
                             onClick={() => setTime(hour)}
                         >
